@@ -7,15 +7,34 @@
 
 # zsh-opensuse-tumbleweed
 
-Central Oh My Zsh configuration hub for openSUSE Tumbleweed — a single file to source that applies zsh settings tuned for the Tumbleweed rolling release environment.
+Central hub for the **openSUSE Tumbleweed zsh ecosystem** — a collection of Oh My Zsh plugins and tools built for daily Tumbleweed administration.
+
+This repository is the entry point. It provides shared zsh settings and links to every plugin and tool in the ecosystem. Install plugins individually or combine them — each one is independent.
 
 Deployed and validated on a live openSUSE Tumbleweed system.
 
 ---
 
-## What it provides
+## Ecosystem
 
-### `tumbleweed.zsh`
+### Oh My Zsh plugins
+
+| Plugin | Description | Install |
+|--------|-------------|---------|
+| [zsh-snap-new](https://github.com/crisis1er/zsh-snap-new) | Guided interactive Btrfs snapshot creation — 7-step menu, 14 scenarios, disk usage check, type auto-detection | `snap-new` |
+| [zsh-snap-list](https://github.com/crisis1er/zsh-snap-list) | Colorized snapper listing — interactive menu or direct flags, multi-config, filters, summary line | `snap-list` |
+| [zsh-btrfs-snapper](https://github.com/crisis1er/zsh-btrfs-snapper) | Full Btrfs + snapper command set — scrub, balance, health report, snapshot lifecycle | `snap-*`, `btrfs-*` |
+
+### Zypper tools
+
+| Repository | Description | Commands |
+|------------|-------------|---------|
+| [Zypper-Package-History-Logs](https://github.com/crisis1er/Zypper-Package-History-Logs) | Audit tool for `/var/log/zypp/history` — color-coded output, filters, package search, statistics, retroactive downgrade detection | `zypper-history` |
+| [Zypper-Package-History-Logs](https://github.com/crisis1er/Zypper-Package-History-Logs) | `zypper dup` wrapper — dry-run analysis before every upgrade, detects downgrades / vendor changes / removals, logs everything | `zyp-dup` |
+
+---
+
+## This repository — `tumbleweed.zsh`
 
 A configuration file to source from `~/.zshrc`. Contains zsh settings specific to openSUSE Tumbleweed:
 
@@ -28,15 +47,53 @@ A configuration file to source from `~/.zshrc`. Contains zsh settings specific t
 
 ## Installation
 
+### 1. This hub (shared zsh settings)
+
 ```zsh
 git clone https://github.com/crisis1er/zsh-opensuse-tumbleweed \
   ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/zsh-opensuse-tumbleweed
 ```
 
-Add the following line to your `~/.zshrc`, after the `source $ZSH/oh-my-zsh.sh` line:
+Add to `~/.zshrc` after `source $ZSH/oh-my-zsh.sh`:
 
 ```zsh
 source "${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/zsh-opensuse-tumbleweed/tumbleweed.zsh"
+```
+
+### 2. Oh My Zsh plugins (pick what you need)
+
+```zsh
+# snap-new — guided snapshot creation
+git clone https://github.com/crisis1er/zsh-snap-new \
+  ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/snap-new
+
+# snap-list — colorized snapper listing
+git clone https://github.com/crisis1er/zsh-snap-list \
+  ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/snap-list
+
+# btrfs-snapper — full Btrfs + snapper toolkit
+git clone https://github.com/crisis1er/zsh-btrfs-snapper \
+  ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/btrfs-snapper
+```
+
+Add chosen plugins to `plugins=()` in `~/.zshrc`:
+
+```zsh
+plugins=(... snap-new snap-list btrfs-snapper)
+```
+
+### 3. Zypper tools
+
+```bash
+# zypper-history — audit tool
+sudo curl -o /usr/local/bin/zypper-history \
+  https://raw.githubusercontent.com/crisis1er/Zypper-Package-History-Logs/main/zypper-history
+sudo chmod +x /usr/local/bin/zypper-history
+
+# zyp-dup — safe zypper dup wrapper
+sudo curl -o /usr/local/bin/zyp-dup \
+  https://raw.githubusercontent.com/crisis1er/Zypper-Package-History-Logs/main/zyp-dup
+sudo chmod +x /usr/local/bin/zyp-dup
 ```
 
 Reload:
@@ -47,19 +104,9 @@ source ~/.zshrc
 
 ---
 
-## Plugin ecosystem
-
-This hub is part of a broader zsh plugin ecosystem for openSUSE Tumbleweed:
-
-| Plugin | Description |
-|--------|-------------|
-| [zsh-btrfs-snapper](https://github.com/crisis1er/zsh-btrfs-snapper) | Btrfs filesystem and snapper snapshot management |
-| [zsh-snap-new](https://github.com/crisis1er/zsh-snap-new) | Interactive guided snapper snapshot creation |
-
----
-
 ## Design decisions
 
-- **Single source** — one `source` line in `~/.zshrc` applies all Tumbleweed-specific settings
-- **Oh My Zsh compatible** — sourced after `oh-my-zsh.sh` to override defaults cleanly
-- **Incremental** — settings are added as they are validated on a live system
+- **One repo per plugin** — independent install, independent contribution, independent versioning
+- **This hub as entry point** — one place to discover the full ecosystem
+- **Incremental** — use only what you need; plugins do not depend on each other
+- **Validated on a live system** — every tool is tested on a real openSUSE Tumbleweed rolling release
