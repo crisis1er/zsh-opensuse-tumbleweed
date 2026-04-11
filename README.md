@@ -2,7 +2,7 @@
 ![Platform](https://img.shields.io/badge/platform-openSUSE%20Tumbleweed-73BA25)
 ![Shell](https://img.shields.io/badge/shell-zsh%205.9%2B-blue)
 ![OMZ](https://img.shields.io/badge/Oh%20My%20Zsh-compatible-red)
-![License](https://img.shields.io/badge/license-MIT-green)
+![License](https://img.shields.io/badge/license-GPL--3.0-blue)
 ![Version](https://img.shields.io/badge/version-v1.0-orange)
 
 # zsh-opensuse-tumbleweed
