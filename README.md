@@ -17,20 +17,44 @@ Deployed and validated on a live openSUSE Tumbleweed system.
 
 ## Ecosystem
 
-### Oh My Zsh plugins
+### Btrfs & Snapper plugins
 
-| Plugin | Description | Install |
-|--------|-------------|---------|
-| [zsh-snap-new](https://github.com/crisis1er/zsh-snap-new) | Guided interactive Btrfs snapshot creation — 7-step menu, 14 scenarios, disk usage check, type auto-detection | `snap-new` |
-| [zsh-snap-list](https://github.com/crisis1er/zsh-snap-list) | Colorized snapper listing — interactive menu or direct flags, multi-config, filters, summary line | `snap-list` |
-| [zsh-btrfs-snapper](https://github.com/crisis1er/zsh-btrfs-snapper) | Full Btrfs + snapper command set — scrub, balance, health report, snapshot lifecycle | `snap-*`, `btrfs-*` |
+| Plugin | Description | Status | Command |
+|--------|-------------|--------|---------|
+| [zsh-btrfs-snapper](https://github.com/crisis1er/zsh-btrfs-snapper) | Full Btrfs + Snapper toolkit — scrub, balance, health report, snapshot lifecycle | ![Available](https://img.shields.io/badge/status-available-brightgreen) | `snap-*` `btrfs-*` |
+| [zsh-snap-new](https://github.com/crisis1er/zsh-snap-new) | Guided interactive Btrfs snapshot creation — 7-step menu, 14 scenarios, disk usage check | ![Available](https://img.shields.io/badge/status-available-brightgreen) | `snap-new` |
+| [zsh-snap-list](https://github.com/crisis1er/zsh-snap-list) | Colorized snapper listing — interactive menu, multi-config, filters, summary line | ![Available](https://img.shields.io/badge/status-available-brightgreen) | `snap-list` |
+| [zsh-snap-rollback](https://github.com/crisis1er/zsh-snap-rollback) | Rollback to a snapshot with confirmation prompt | ![Coming Soon](https://img.shields.io/badge/status-coming%20soon-yellow) | `snap-rollback` |
+| [zsh-snap-compare](https://github.com/crisis1er/zsh-snap-compare) | Diff between two snapshots | ![Coming Soon](https://img.shields.io/badge/status-coming%20soon-yellow) | `snap-compare` |
 
 ### Zypper tools
 
-| Repository | Description | Commands |
-|------------|-------------|---------|
-| [Zypper-Package-History-Logs](https://github.com/crisis1er/Zypper-Package-History-Logs) | Audit tool for `/var/log/zypp/history` — color-coded output, filters, package search, statistics, retroactive downgrade detection | `zypper-history` |
-| [Zypper-Package-History-Logs](https://github.com/crisis1er/Zypper-Package-History-Logs) | `zypper dup` wrapper — dry-run analysis before every upgrade, detects downgrades / vendor changes / removals, logs everything | `zyp-dup` |
+| Repository | Description | Status | Commands |
+|------------|-------------|--------|----------|
+| [Zypper-Package-History-Logs](https://github.com/crisis1er/Zypper-Package-History-Logs) | Audit tool for `/var/log/zypp/history` — color-coded output, filters, package search, statistics | ![Available](https://img.shields.io/badge/status-available-brightgreen) | `zypper-history` |
+| [Zypper-Package-History-Logs](https://github.com/crisis1er/Zypper-Package-History-Logs) | `zypper dup` wrapper — dry-run analysis, detects downgrades / vendor changes / removals, logs everything | ![Available](https://img.shields.io/badge/status-available-brightgreen) | `zyp-dup` |
+
+---
+
+## Roadmap
+
+### Btrfs health & maintenance
+
+| Plugin | Description | Status |
+|--------|-------------|--------|
+| [zsh-btrfs-scrub](https://github.com/crisis1er/zsh-btrfs-scrub) | Scrub with live status display | ![Planned](https://img.shields.io/badge/status-planned-lightgrey) |
+| [zsh-btrfs-balance](https://github.com/crisis1er/zsh-btrfs-balance) | Balance with configurable thresholds | ![Planned](https://img.shields.io/badge/status-planned-lightgrey) |
+| [zsh-btrfs-health](https://github.com/crisis1er/zsh-btrfs-health) | Full Btrfs health report | ![Planned](https://img.shields.io/badge/status-planned-lightgrey) |
+
+### System & services
+
+| Plugin | Description | Status |
+|--------|-------------|--------|
+| [zsh-virsh](https://github.com/crisis1er/zsh-virsh) | libvirt / KVM VM management shortcuts | ![Planned](https://img.shields.io/badge/status-planned-lightgrey) |
+| [zsh-squid](https://github.com/crisis1er/zsh-squid) | Squid proxy administration helpers | ![Planned](https://img.shields.io/badge/status-planned-lightgrey) |
+| [zsh-unbound](https://github.com/crisis1er/zsh-unbound) | Unbound DNS management shortcuts | ![Planned](https://img.shields.io/badge/status-planned-lightgrey) |
+| [zsh-caddy](https://github.com/crisis1er/zsh-caddy) | Caddy web server helpers | ![Planned](https://img.shields.io/badge/status-planned-lightgrey) |
+| [zsh-monitoring](https://github.com/crisis1er/zsh-monitoring) | System monitoring helpers | ![Planned](https://img.shields.io/badge/status-planned-lightgrey) |
 
 ---
 
@@ -63,23 +87,23 @@ source "${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/zsh-opensuse-tumbleweed/tumbleweed.zs
 ### 2. Oh My Zsh plugins (pick what you need)
 
 ```zsh
-# snap-new — guided snapshot creation
+# zsh-btrfs-snapper — full Btrfs + Snapper toolkit
+git clone https://github.com/crisis1er/zsh-btrfs-snapper \
+  ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/btrfs-snapper
+
+# zsh-snap-new — guided snapshot creation
 git clone https://github.com/crisis1er/zsh-snap-new \
   ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/snap-new
 
-# snap-list — colorized snapper listing
+# zsh-snap-list — colorized snapper listing
 git clone https://github.com/crisis1er/zsh-snap-list \
   ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/snap-list
-
-# btrfs-snapper — full Btrfs + snapper toolkit
-git clone https://github.com/crisis1er/zsh-btrfs-snapper \
-  ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/btrfs-snapper
 ```
 
 Add chosen plugins to `plugins=()` in `~/.zshrc`:
 
 ```zsh
-plugins=(... snap-new snap-list btrfs-snapper)
+plugins=(... btrfs-snapper snap-new snap-list)
 ```
 
 ### 3. Zypper tools
@@ -110,3 +134,4 @@ source ~/.zshrc
 - **This hub as entry point** — one place to discover the full ecosystem
 - **Incremental** — use only what you need; plugins do not depend on each other
 - **Validated on a live system** — every tool is tested on a real openSUSE Tumbleweed rolling release
+- **GPL-3.0** — all repositories in this ecosystem are licensed under GPL-3.0
