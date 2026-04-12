@@ -24,7 +24,7 @@ Deployed and validated on a live openSUSE Tumbleweed system.
 | [zsh-btrfs-snapper](https://github.com/crisis1er/zsh-btrfs-snapper) | Full Btrfs + Snapper toolkit — scrub, balance, health report, snapshot lifecycle | ![Available](https://img.shields.io/badge/status-available-brightgreen) | `snap-*` `btrfs-*` |
 | [zsh-snap-new](https://github.com/crisis1er/zsh-snap-new) | Guided interactive Btrfs snapshot creation — 7-step menu, 14 scenarios, disk usage check | ![Available](https://img.shields.io/badge/status-available-brightgreen) | `snap-new` |
 | [zsh-snap-list](https://github.com/crisis1er/zsh-snap-list) | Colorized snapper listing — interactive menu, multi-config, filters, summary line | ![Available](https://img.shields.io/badge/status-available-brightgreen) | `snap-list` |
-| [zsh-snap-rollback](https://github.com/crisis1er/zsh-snap-rollback) | Rollback to a snapshot with confirmation prompt | ![Coming Soon](https://img.shields.io/badge/status-coming%20soon-yellow) | `snap-rollback` |
+| [zsh-snap-rollback](https://github.com/crisis1er/zsh-snap-rollback) | Safe guided rollback — target summary, [y/N] confirmation, dry-run mode, reboot reminder | ![Available](https://img.shields.io/badge/status-available-brightgreen) | `snap-rollback` |
 | [zsh-snap-compare](https://github.com/crisis1er/zsh-snap-compare) | Diff between two snapshots | ![Coming Soon](https://img.shields.io/badge/status-coming%20soon-yellow) | `snap-compare` |
 
 ### Zypper tools
@@ -98,12 +98,16 @@ git clone https://github.com/crisis1er/zsh-snap-new \
 # zsh-snap-list — colorized snapper listing
 git clone https://github.com/crisis1er/zsh-snap-list \
   ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/snap-list
+
+# zsh-snap-rollback — safe guided rollback with confirmation
+git clone https://github.com/crisis1er/zsh-snap-rollback \
+  ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/snap-rollback
 ```
 
 Add chosen plugins to `plugins=()` in `~/.zshrc`:
 
 ```zsh
-plugins=(... btrfs-snapper snap-new snap-list)
+plugins=(... btrfs-snapper snap-new snap-list snap-rollback)
 ```
 
 ### 3. Zypper tools
