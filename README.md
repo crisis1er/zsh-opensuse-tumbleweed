@@ -3,58 +3,97 @@
 ![Shell](https://img.shields.io/badge/shell-zsh%205.9%2B-blue)
 ![OMZ](https://img.shields.io/badge/Oh%20My%20Zsh-compatible-red)
 ![License](https://img.shields.io/badge/license-GPL--3.0-blue)
-![Version](https://img.shields.io/badge/version-v1.0-orange)
+![Version](https://img.shields.io/badge/version-v2.0-orange)
 
 # zsh-opensuse-tumbleweed
 
-Central hub for the **openSUSE Tumbleweed zsh ecosystem** — a collection of Oh My Zsh plugins and tools built for daily Tumbleweed administration.
+Master hub for the **openSUSE Tumbleweed zsh ecosystem** — a hub-and-plugin architecture built for daily Tumbleweed administration.
 
-This repository is the entry point. It provides shared zsh settings and links to every plugin and tool in the ecosystem. Install plugins individually or combine them — each one is independent.
+This repository is the entry point. Each hub groups related plugins. Plugins are independent — install only what you need.
 
 Deployed and validated on a live openSUSE Tumbleweed system.
 
 ---
 
-## Ecosystem
+## Architecture
 
-### Btrfs & Snapper plugins
-
-| Plugin | Description | Status | Command |
-|--------|-------------|--------|---------|
-| [zsh-btrfs-snapper](https://github.com/crisis1er/zsh-btrfs-snapper) | Full Btrfs + Snapper toolkit — scrub, balance, health report, snapshot lifecycle | ![Available](https://img.shields.io/badge/status-available-brightgreen) | `snap-*` `btrfs-*` |
-| [zsh-snap-new](https://github.com/crisis1er/zsh-snap-new) | Guided interactive Btrfs snapshot creation — 7-step menu, 14 scenarios, disk usage check | ![Available](https://img.shields.io/badge/status-available-brightgreen) | `snap-new` |
-| [zsh-snap-list](https://github.com/crisis1er/zsh-snap-list) | Colorized snapper listing — interactive menu, multi-config, filters, summary line | ![Available](https://img.shields.io/badge/status-available-brightgreen) | `snap-list` |
-| [zsh-snap-rollback](https://github.com/crisis1er/zsh-snap-rollback) | Safe guided rollback — target summary, [y/N] confirmation, dry-run mode, reboot reminder | ![Available](https://img.shields.io/badge/status-available-brightgreen) | `snap-rollback` |
-| [zsh-snap-compare](https://github.com/crisis1er/zsh-snap-compare) | Diff between two snapshots | ![Coming Soon](https://img.shields.io/badge/status-coming%20soon-yellow) | `snap-compare` |
-
-### Zypper tools
-
-| Repository | Description | Status | Commands |
-|------------|-------------|--------|----------|
-| [Zypper-Package-History-Logs](https://github.com/crisis1er/Zypper-Package-History-Logs) | Audit tool for `/var/log/zypp/history` — color-coded output, filters, package search, statistics | ![Available](https://img.shields.io/badge/status-available-brightgreen) | `zypper-history` |
-| [Zypper-Package-History-Logs](https://github.com/crisis1er/Zypper-Package-History-Logs) | `zypper dup` wrapper — dry-run analysis, detects downgrades / vendor changes / removals, logs everything | ![Available](https://img.shields.io/badge/status-available-brightgreen) | `zyp-dup` |
+```
+zsh-opensuse-tumbleweed          ← Master hub (this repo)
+│
+├── zsh-manager                  ← Hub Action + Maintenance (dispatcher + unified menu)
+│   │
+│   ├── [Action]
+│   │   ├── zsh-snap-new         ✅ v2.3
+│   │   ├── zsh-snap-list        ✅ v3.2
+│   │   └── zsh-snap-rollback    ✅ v1.3
+│   │
+│   └── [Maintenance]
+│       ├── zsh-snap-compare     🔜 planned
+│       ├── zsh-btrfs-scrub      🔜 planned
+│       ├── zsh-btrfs-balance    🔜 planned
+│       └── zsh-btrfs-health     🔜 planned
+│
+├── zsh-tools                    ← Hub system tools (planned)
+│   ├── Zypper-Package-History-Logs  ✅ v5.1
+│   ├── zsh-virsh                🔜 planned
+│   ├── zsh-unbound              🔜 planned
+│   ├── zsh-squid                🔜 planned
+│   └── zsh-caddy                🔜 planned
+│
+└── zsh-monitoring               🔜 community repo
+                                    Prometheus + Grafana + Loki + Alloy
+```
 
 ---
 
-## Roadmap
+## Hub: zsh-manager
 
-### Btrfs health & maintenance
+**[zsh-manager](https://github.com/crisis1er/zsh-snap-man)** — unified dispatcher with short aliases and interactive menu (migration in progress: ex `zsh-snap-man`).
+
+### Action plugins
+
+| Plugin | Version | Description | Command |
+|--------|---------|-------------|---------|
+| [zsh-snap-new](https://github.com/crisis1er/zsh-snap-new) | v2.3 | Guided interactive Btrfs snapshot creation — 7-step menu, 14 scenarios, disk usage check, dry-run | `snap-new` · `snap-n` |
+| [zsh-snap-list](https://github.com/crisis1er/zsh-snap-list) | v3.2 | Colorized snapper listing — interactive menu, multi-config, filters, summary line | `snap-list` · `snap-l` |
+| [zsh-snap-rollback](https://github.com/crisis1er/zsh-snap-rollback) | v1.3 | Safe guided rollback — target summary, [y/N] confirmation, dry-run mode, reboot reminder | `snap-rollback` · `snap-r` |
+
+### Maintenance plugins (planned)
 
 | Plugin | Description | Status |
 |--------|-------------|--------|
-| [zsh-btrfs-scrub](https://github.com/crisis1er/zsh-btrfs-scrub) | Scrub with live status display | ![Planned](https://img.shields.io/badge/status-planned-lightgrey) |
-| [zsh-btrfs-balance](https://github.com/crisis1er/zsh-btrfs-balance) | Balance with configurable thresholds | ![Planned](https://img.shields.io/badge/status-planned-lightgrey) |
-| [zsh-btrfs-health](https://github.com/crisis1er/zsh-btrfs-health) | Full Btrfs health report | ![Planned](https://img.shields.io/badge/status-planned-lightgrey) |
+| [zsh-snap-compare](https://github.com/crisis1er/zsh-snap-compare) | Diff between two snapshots — status + diff, interactive ID selection | ![Planned](https://img.shields.io/badge/status-planned-lightgrey) |
+| [zsh-btrfs-scrub](https://github.com/crisis1er/zsh-btrfs-scrub) | Scrub with live status display — start, status, cancel | ![Planned](https://img.shields.io/badge/status-planned-lightgrey) |
+| [zsh-btrfs-balance](https://github.com/crisis1er/zsh-btrfs-balance) | Balance with configurable thresholds — start, status, cancel, pause, resume | ![Planned](https://img.shields.io/badge/status-planned-lightgrey) |
+| [zsh-btrfs-health](https://github.com/crisis1er/zsh-btrfs-health) | Full health report — usage, qgroups, scrub status, snapshots | ![Planned](https://img.shields.io/badge/status-planned-lightgrey) |
 
-### System & services
+---
 
-| Plugin | Description | Status |
-|--------|-------------|--------|
-| [zsh-virsh](https://github.com/crisis1er/zsh-virsh) | libvirt / KVM VM management shortcuts | ![Planned](https://img.shields.io/badge/status-planned-lightgrey) |
-| [zsh-squid](https://github.com/crisis1er/zsh-squid) | Squid proxy administration helpers | ![Planned](https://img.shields.io/badge/status-planned-lightgrey) |
-| [zsh-unbound](https://github.com/crisis1er/zsh-unbound) | Unbound DNS management shortcuts | ![Planned](https://img.shields.io/badge/status-planned-lightgrey) |
-| [zsh-caddy](https://github.com/crisis1er/zsh-caddy) | Caddy web server helpers | ![Planned](https://img.shields.io/badge/status-planned-lightgrey) |
-| [zsh-monitoring](https://github.com/crisis1er/zsh-monitoring) | System monitoring helpers | ![Planned](https://img.shields.io/badge/status-planned-lightgrey) |
+## Hub: zsh-tools
+
+### Available
+
+| Plugin | Version | Description | Commands |
+|--------|---------|-------------|----------|
+| [Zypper-Package-History-Logs](https://github.com/crisis1er/Zypper-Package-History-Logs) | v5.1 | Audit `/var/log/zypp/history` — color output, filters, package search, statistics | `zypper-history` · `zyp-dup` |
+
+### Planned
+
+| Plugin | Description |
+|--------|-------------|
+| [zsh-virsh](https://github.com/crisis1er/zsh-virsh) | libvirt / KVM VM management shortcuts |
+| [zsh-unbound](https://github.com/crisis1er/zsh-unbound) | Unbound DNS management shortcuts |
+| [zsh-squid](https://github.com/crisis1er/zsh-squid) | Squid proxy administration helpers |
+| [zsh-caddy](https://github.com/crisis1er/zsh-caddy) | Caddy web server helpers |
+
+---
+
+## zsh-monitoring (community)
+
+Planned community repository for monitoring stack integration:
+Prometheus · Grafana · Loki · Alloy
+
+Open to external contributions.
 
 ---
 
@@ -75,39 +114,35 @@ A configuration file to source from `~/.zshrc`. Contains zsh settings specific t
 
 ```zsh
 git clone https://github.com/crisis1er/zsh-opensuse-tumbleweed \
-  ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/zsh-opensuse-tumbleweed
+  ${ZSH_CUSTOM:-/home/crisis/.oh-my-zsh/custom}/zsh-opensuse-tumbleweed
 ```
 
 Add to `~/.zshrc` after `source $ZSH/oh-my-zsh.sh`:
 
 ```zsh
-source "${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/zsh-opensuse-tumbleweed/tumbleweed.zsh"
+source "${ZSH_CUSTOM:-/home/crisis/.oh-my-zsh/custom}/zsh-opensuse-tumbleweed/tumbleweed.zsh"
 ```
 
-### 2. Oh My Zsh plugins (pick what you need)
+### 2. Action plugins (Oh My Zsh)
 
 ```zsh
-# zsh-btrfs-snapper — full Btrfs + Snapper toolkit
-git clone https://github.com/crisis1er/zsh-btrfs-snapper \
-  ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/btrfs-snapper
-
 # zsh-snap-new — guided snapshot creation
 git clone https://github.com/crisis1er/zsh-snap-new \
-  ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/snap-new
+  ${ZSH_CUSTOM:-/home/crisis/.oh-my-zsh/custom}/plugins/snap-new
 
 # zsh-snap-list — colorized snapper listing
 git clone https://github.com/crisis1er/zsh-snap-list \
-  ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/snap-list
+  ${ZSH_CUSTOM:-/home/crisis/.oh-my-zsh/custom}/plugins/snap-list
 
-# zsh-snap-rollback — safe guided rollback with confirmation
+# zsh-snap-rollback — safe guided rollback
 git clone https://github.com/crisis1er/zsh-snap-rollback \
-  ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/snap-rollback
+  ${ZSH_CUSTOM:-/home/crisis/.oh-my-zsh/custom}/plugins/snap-rollback
 ```
 
 Add chosen plugins to `plugins=()` in `~/.zshrc`:
 
 ```zsh
-plugins=(... btrfs-snapper snap-new snap-list snap-rollback)
+plugins=(... snap-new snap-list snap-rollback)
 ```
 
 ### 3. Zypper tools
@@ -127,15 +162,29 @@ sudo chmod +x /usr/local/bin/zyp-dup
 Reload:
 
 ```zsh
-source ~/.zshrc
+source /home/crisis/.zshrc
 ```
+
+---
+
+## Short aliases (DEC-016)
+
+| Alias | Command | Description |
+|-------|---------|-------------|
+| `snap-m` | `snap-man` | Dispatcher — unified entry point |
+| `snap-n` | `snap-new` | Create a snapshot |
+| `snap-l` | `snap-list` | List snapshots |
+| `snap-r` | `snap-rollback` | Rollback to a snapshot |
+| `snap-c` | `snap-compare` | Compare two snapshots |
+| `snap-d` | `snap-del` | Delete a snapshot |
 
 ---
 
 ## Design decisions
 
+- **Hub-and-plugin architecture (DEC-018)** — hubs dispatch to independent plugins; each hub has a man page, each plugin has man + help
 - **One repo per plugin** — independent install, independent contribution, independent versioning
-- **This hub as entry point** — one place to discover the full ecosystem
+- **This hub as master entry point** — one place to discover the full ecosystem
 - **Incremental** — use only what you need; plugins do not depend on each other
 - **Validated on a live system** — every tool is tested on a real openSUSE Tumbleweed rolling release
 - **GPL-3.0** — all repositories in this ecosystem are licensed under GPL-3.0

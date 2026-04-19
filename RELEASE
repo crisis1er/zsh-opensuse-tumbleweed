@@ -1,7 +1,7 @@
 # RELEASE — zsh-opensuse-tumbleweed
 
-Version:  v1.0
-Date:     2026-04-06
+Version:  v2.0
+Date:     2026-04-19
 Platform: openSUSE Tumbleweed
 Shell:    zsh 5.9+
 
@@ -9,6 +9,13 @@ Shell:    zsh 5.9+
 
 ## What's in this release
 
-### Initial release
+### v2.0 — Hub-and-plugin architecture (2026-04-19)
+- README rewritten to reflect hub-and-plugin architecture (DEC-018)
+- Architecture tree: zsh-manager / zsh-tools / zsh-monitoring
+- Plugin tables split by hub — version, status, short aliases
+- Short aliases documented (DEC-016)
+- Installation paths updated to absolute paths (DEC-006)
+
+### v1.0 — Initial release (2026-04-06)
 - `tumbleweed.zsh` — central zsh configuration file for openSUSE Tumbleweed
 - History: HISTSIZE and SAVEHIST set to 500
